@@ -386,7 +386,7 @@ function draw(){var r=card.getBoundingClientRect(),d=window.devicePixelRatio||1;
 var g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#D8BC86');g.addColorStop(.5,'#B8934F');g.addColorStop(1,'#CDAE72');x.fillStyle=g;x.fillRect(0,0,r.width,r.height);
 x.strokeStyle='rgba(255,248,235,.55)';x.lineWidth=1;x.strokeRect(10,10,r.width-20,r.height-20);
 x.fillStyle='#FFF8EC';x.textAlign='center';x.font='italic 500 30px "Cormorant Garamond", Georgia, serif';x.fillText(T('scratchHere'),r.width/2,r.height/2+4);
-x.font='500 15px "Cormorant Garamond", Georgia, serif';x.fillText('R & S',r.width/2,r.height/2+34);}
+x.font='500 15px "Cormorant Garamond", Georgia, serif';x.fillText('S & R',r.width/2,r.height/2+34);}
 window.scDraw=function(){if(!done)draw()};function pos(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
 function erase(e){var p=pos(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p[0],p[1],24,0,Math.PI*2);x.fill();x.globalCompositeOperation='source-over';if(++moves%8===0)check()}
 function check(){var d=x.getImageData(0,0,c.width,c.height).data,n=0,t=0;for(var i=3;i<d.length;i+=64){t++;if(d[i]<20)n++}if(n/t>.45)finish()}
